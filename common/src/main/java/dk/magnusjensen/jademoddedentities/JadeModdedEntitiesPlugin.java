@@ -1,5 +1,6 @@
 package dk.magnusjensen.jademoddedentities;
 
+import dk.magnusjensen.jademoddedentities.integrations.mca.MCAComponentProvider;
 import dk.magnusjensen.jademoddedentities.integrations.vanilla.VillagerComponentProvider;
 import dk.magnusjensen.jademoddedentities.platform.Services;
 import snownee.jade.api.IWailaClientRegistration;
@@ -15,6 +16,10 @@ public class JadeModdedEntitiesPlugin implements IWailaPlugin {
 
         VillagerComponentProvider.INSTANCE.init(registration);
 
+        if (Services.PLATFORM.isModLoaded("mca")) {
+            MCAComponentProvider.INSTANCE.init(registration);
+        }
+
         // We delegate registration to the individual component, to avoid loading class references of optional mods.
         Services.PLATFORM.registerIntegrations(registration);
     }
@@ -24,6 +29,10 @@ public class JadeModdedEntitiesPlugin implements IWailaPlugin {
         IWailaPlugin.super.registerClient(registration);
 
         VillagerComponentProvider.INSTANCE.initClient(registration);
+
+        if (Services.PLATFORM.isModLoaded("mca")) {
+            MCAComponentProvider.INSTANCE.initClient(registration);
+        }
 
         // We delegate registration to the individual component, to avoid loading class references of optional mods.
         Services.PLATFORM.registerClientIntegrations(registration);

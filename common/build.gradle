@@ -38,6 +38,8 @@ dependencies {
     // Pull forge version of Jade here
     compileOnly "maven.modrinth:jade:${jade_version}+neoforge"
 
+    compileOnly "curse.maven:mcareborn-535291:8658484"
+
     //compileOnly "blank:DoggyTalentsNext-1.21.1:1.18.31-api"
 }
 
