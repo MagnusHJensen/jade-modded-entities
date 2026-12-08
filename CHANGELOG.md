@@ -1,3 +1,3 @@
-# 1.3.1 - 1.21.1
+# 1.3.2 - 1.21.1
 
-- Re-enabled support for SWEM
+- Added support for Minecraft Comes Alive (MCA)
