@@ -75,7 +75,7 @@ public enum SWEMComponentProvider implements IEntityComponentProvider, JadeRegis
             element = new HealthElement(1, 1);
         }
 
-        tooltip.add(Component.translatable("jme.swem.gender", swemHorse.getBreeding().getName()));
+        tooltip.add(Component.translatable("jme.swem.gender", getGenderName(swemHorse)));
 
         var isFertile = swemHorse.getBreeding().isFertile();
         if (isFertile) {
@@ -91,6 +91,18 @@ public enum SWEMComponentProvider implements IEntityComponentProvider, JadeRegis
             tooltip.append(new TextElement(Component.literal("Pregnancy: " + swemHorse.getBreeding().getPregnancyStage() + "%"))
                 .translate(offset));
         }
+    }
+
+    /**
+     * SWEM's BreedingBehavior#getName() only distinguishes mare/filly/stallion/colt,
+     * so infertile adult males (geldings) would show as "Stallion".
+     */
+    private static Component getGenderName(AbstractSwemHorse swemHorse) {
+        var breeding = swemHorse.getBreeding();
+        if (breeding.isMale() && breeding.isInfertile() && !swemHorse.isBaby()) {
+            return Component.translatable("horse.swem.gender.gelding");
+        }
+        return breeding.getName();
     }
 
     public void addSWEMCoat(ITooltip tooltip, AbstractSwemHorse swemHorse, IPluginConfig config) {
