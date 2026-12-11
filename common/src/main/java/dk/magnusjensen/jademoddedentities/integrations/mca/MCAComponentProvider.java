@@ -31,7 +31,13 @@ public enum MCAComponentProvider implements IEntityComponentProvider, IServerDat
         iTooltip.add(villager.getVillagerBrain().getMood().getText().plainCopy().append(" • ").append(villager.getVillagerBrain().getPersonality().getName()));
 
         var maritalStatus = entityAccessor.getServerData().getString("MaritalStatus");
-        iTooltip.add(Component.literal(maritalStatus).append(" • ").append(String.format("%d hearts", villager.getVillagerBrain().getMemoriesForPlayer(entityAccessor.getPlayer()).getHearts())));
+        if (maritalStatus.isEmpty()) {
+            maritalStatus = "single";
+        }
+        var hearts = villager.getVillagerBrain().getMemoriesForPlayer(entityAccessor.getPlayer()).getHearts();
+        iTooltip.add(Component.translatable("jme.mca.marital_status." + maritalStatus)
+                .append(" • ")
+                .append(Component.translatable("jme.mca.hearts", hearts)));
     }
 
     @Override
@@ -42,13 +48,13 @@ public enum MCAComponentProvider implements IEntityComponentProvider, IServerDat
     @Override
     public void appendServerData(CompoundTag compoundTag, EntityAccessor entityAccessor) {
         var villager = (VillagerEntityMCA) entityAccessor.getEntity();
-        var maritalStatus = "Single";
+        var maritalStatus = "single";
         if (villager.getRelationships().isEngaged()) {
-            maritalStatus ="Engaged";
+            maritalStatus = "engaged";
         } else if (villager.getRelationships().isPromised()) {
-            maritalStatus = "Promised";
+            maritalStatus = "promised";
         } else if (villager.getRelationships().isMarried()) {
-            maritalStatus = "Married";
+            maritalStatus = "married";
         }
 
         compoundTag.putString("MaritalStatus", maritalStatus);

@@ -14,6 +14,13 @@
 
   "config.jade.plugin_jademoddedentities.doggy_talents_next": "Doggy Talents Next",
 
+  "config.jade.plugin_jademoddedentities.mca": "Minecraft Comes Alive",
+  "jme.mca.marital_status.single": "Single",
+  "jme.mca.marital_status.engaged": "Engaged",
+  "jme.mca.marital_status.promised": "Promised",
+  "jme.mca.marital_status.married": "Married",
+  "jme.mca.hearts": "%s hearts",
+
   "config.jade.plugin_jademoddedentities.cobblemon": "Cobblemon",
   "jme.cobblemon.level": "Lv. %s",
   "jme.cobblemon.shiny": "✦ Shiny",
