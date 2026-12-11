@@ -6,6 +6,7 @@
   "config.jade.plugin_jademoddedentities.swem.hide_default": "Hide Minecraft defaults",
   "jme.swem.levels": "%s, %s, %s, %s",
   "jme.swem.gender": "%s",
+  "jme.swem.gelding": "Gelding",
 
   "config.jade.plugin_jademoddedentities.swemaddendum": "SWEM Addendum",
 
