@@ -73,7 +73,12 @@ dependencies {
     // Doggy Talents Next
     compileOnly "maven.modrinth:doggy-talents-next:1.18.64-neoforge,1.21.1"
 
-    implementation "curse.maven:mcareborn-535291:8658484"
+    compileOnly "curse.maven:mcareborn-535291:8658484"
+
+    compileOnly "maven.modrinth:cobblemon:xsVHrAsY" // 1.8.4 NeoForge, 1.21.1
+    runtimeOnly "maven.modrinth:kotlin-for-forge:9ZlVvei8" // 5.13.0, required by Cobblemon at runtime
+
+    implementation "maven.modrinth:guard-villagers:zRqiO7Nj" // 2.4.13, 1.21.1
 }
 
 modrinth {
@@ -89,6 +94,8 @@ modrinth {
         required.project("jade")
         optional.project("swem")
         optional.project("doggy-talents-next")
+        optional.project("cobblemon")
+        optional.project("guard-villagers")
     }
 }
 
@@ -109,6 +116,8 @@ curseforge {
                 it.requiredDependency 'jade'
                 it.optionalDependency 'swem'
                 it.optionalDependency 'doggy-talents-next'
+                it.optionalDependency 'cobblemon'
+                it.optionalDependency 'guard-villagers'
             }
         }
     }

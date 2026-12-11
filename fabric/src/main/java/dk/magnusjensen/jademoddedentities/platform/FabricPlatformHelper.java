@@ -1,6 +1,7 @@
 package dk.magnusjensen.jademoddedentities.platform;
 
 import dk.magnusjensen.jademoddedentities.integrations.doggytalentsnext.DoggyTalentsNextComponentProvider;
+import dk.magnusjensen.jademoddedentities.integrations.guardvillagers.GuardVillagersComponentProvider;
 import dk.magnusjensen.jademoddedentities.platform.services.IPlatformHelper;
 import net.fabricmc.loader.api.FabricLoader;
 import snownee.jade.api.IWailaClientRegistration;
@@ -30,12 +31,20 @@ public class FabricPlatformHelper implements IPlatformHelper {
         if (isModLoaded("doggytalents")) {
             DoggyTalentsNextComponentProvider.INSTANCE.init(registration);
         }
+
+        if (isModLoaded("guardvillagers")) {
+            GuardVillagersComponentProvider.INSTANCE.init(registration);
+        }
     }
 
     @Override
     public void registerClientIntegrations(IWailaClientRegistration registration) {
         if (isModLoaded("doggytalents")) {
             DoggyTalentsNextComponentProvider.INSTANCE.initClient(registration);
+        }
+
+        if (isModLoaded("guardvillagers")) {
+            GuardVillagersComponentProvider.INSTANCE.initClient(registration);
         }
     }
 }

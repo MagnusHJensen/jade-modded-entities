@@ -3,8 +3,16 @@
 A mod that adds support for displaying information from Jade on entities added by other mods.
 
 ## Supported Mods
-- [Doggy Talents Next](https://www.curseforge.com/minecraft/mc-mods/doggy-talents-next)
-- Villager breeding cooldown
+
+| Mod | 1.21.1 | 1.20.1 |
+|---|---|---|
+| [Cobblemon](https://modrinth.com/mod/cobblemon) | Fabric, NeoForge | — |
+| [Doggy Talents Next](https://www.curseforge.com/minecraft/mc-mods/doggy-talents-next) | Fabric, NeoForge | Fabric, Forge |
+| [Guard Villagers](https://modrinth.com/mod/guard-villagers) ([Fabric](https://modrinth.com/mod/guard-villagers-fabricquilt)) | Fabric, NeoForge | — |
+| [Minecraft Comes Alive (MCA Reborn)](https://modrinth.com/mod/minecraft-comes-alive-reborn) | Fabric, NeoForge | — |
+| [SWEM](https://www.curseforge.com/minecraft/mc-mods/swem) | NeoForge | Forge |
+| [SWEM Addendum](https://www.curseforge.com/minecraft/mc-mods/swem-addendum) | NeoForge | Forge |
+| Vanilla: villager breeding cooldown | Fabric, NeoForge | Fabric, Forge |
 
 ## Wiki
 

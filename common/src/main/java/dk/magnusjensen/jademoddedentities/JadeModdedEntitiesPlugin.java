@@ -1,5 +1,6 @@
 package dk.magnusjensen.jademoddedentities;
 
+import dk.magnusjensen.jademoddedentities.integrations.cobblemon.CobblemonComponentProvider;
 import dk.magnusjensen.jademoddedentities.integrations.mca.MCAComponentProvider;
 import dk.magnusjensen.jademoddedentities.integrations.vanilla.VillagerComponentProvider;
 import dk.magnusjensen.jademoddedentities.platform.Services;
@@ -20,6 +21,10 @@ public class JadeModdedEntitiesPlugin implements IWailaPlugin {
             MCAComponentProvider.INSTANCE.init(registration);
         }
 
+        if (Services.PLATFORM.isModLoaded("cobblemon")) {
+            CobblemonComponentProvider.INSTANCE.init(registration);
+        }
+
         // We delegate registration to the individual component, to avoid loading class references of optional mods.
         Services.PLATFORM.registerIntegrations(registration);
     }
@@ -32,6 +37,10 @@ public class JadeModdedEntitiesPlugin implements IWailaPlugin {
 
         if (Services.PLATFORM.isModLoaded("mca")) {
             MCAComponentProvider.INSTANCE.initClient(registration);
+        }
+
+        if (Services.PLATFORM.isModLoaded("cobblemon")) {
+            CobblemonComponentProvider.INSTANCE.initClient(registration);
         }
 
         // We delegate registration to the individual component, to avoid loading class references of optional mods.

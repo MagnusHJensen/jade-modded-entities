@@ -12,5 +12,18 @@
   "config.jade.plugin_jademoddedentities.villager": "Villagers",
   "jme.villager.breeding": "Breding CD: %s",
 
-  "config.jade.plugin_jademoddedentities.doggy_talents_next": "Doggy Talents Next"
+  "config.jade.plugin_jademoddedentities.doggy_talents_next": "Doggy Talents Next",
+
+  "config.jade.plugin_jademoddedentities.cobblemon": "Cobblemon",
+  "jme.cobblemon.level": "Lv. %s",
+  "jme.cobblemon.shiny": "✦ Shiny",
+  "jme.cobblemon.alpha": "Alpha",
+  "jme.cobblemon.wild": "Wild",
+  "jme.cobblemon.npc": "NPC-owned",
+  "jme.cobblemon.battling": "In battle",
+
+  "config.jade.plugin_jademoddedentities.guard_villagers": "Guard Villagers",
+  "jme.guard_villagers.following": "Following %s",
+  "jme.guard_villagers.patrolling": "Patrolling",
+  "jme.guard_villagers.idle": "Idle"
 }

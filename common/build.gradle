@@ -39,6 +39,7 @@ dependencies {
     compileOnly "maven.modrinth:jade:${jade_version}+neoforge"
 
     compileOnly "curse.maven:mcareborn-535291:8658484"
+    compileOnly "maven.modrinth:cobblemon:xsVHrAsY" // 1.8.4 NeoForge, 1.21.1
 
     //compileOnly "blank:DoggyTalentsNext-1.21.1:1.18.31-api"
 }

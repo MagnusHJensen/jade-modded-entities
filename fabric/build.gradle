@@ -33,6 +33,8 @@ dependencies {
 
     modCompileOnly "maven.modrinth:doggy-talents-next:1.18.63-fabric,1.21.1"
     modCompileOnly "curse.maven:mcareborn-535291:8658481"
+    modCompileOnly "maven.modrinth:cobblemon:PdOzYHKU" // 1.8.4 Fabric, 1.21.1 (bundles Fabric Language Kotlin)
+    // Guard Villagers (Fabric port) is accessed reflectively: its jar fails Loom remapping (setChargingCrossbow name conflict).
 
     modApi "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:21.1.6"
 }
@@ -74,6 +76,8 @@ modrinth {
         required.project("jade")
         optional.project("swem")
         optional.project("doggy-talents-next")
+        optional.project("cobblemon")
+        optional.project("guard-villagers-fabricquilt")
     }
 }
 
@@ -94,6 +98,8 @@ curseforge {
                 it.requiredDependency 'jade'
                 it.optionalDependency 'swem'
                 it.optionalDependency 'doggy-talents-next'
+                it.optionalDependency 'cobblemon'
+                it.optionalDependency 'guard-villagers-fabric'
             }
         }
     }
