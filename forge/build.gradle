@@ -2,7 +2,8 @@ plugins {
     id 'multiloader-loader'
     id 'net.neoforged.moddev.legacyforge'
 
-    id "me.shedaniel.unified-publishing" version "0.1.+"
+    id "com.modrinth.minotaur" version "2.+"
+    id "io.github.CDAGaming.cursegradle" version "1.6.1"
 }
 
 mixin {
@@ -84,50 +85,40 @@ jar {
     ])
 }
 
-unifiedPublishing {
-    def mod_version = version
+modrinth {
+    token = System.getenv("MODRINTH_TOKEN")
+    projectId = "GAJkSU0A" // Required, must be a string, ID of Modrinth project
+    versionName = "${mod_name} (Forge) - v${version} - ${minecraft_version}"
+    versionType = "release"
+    uploadFile = reobfJar
+    gameVersions = ["1.20.1", "1.20.2", "1.20.3"]
+    loaders = ["forge"]
+    changelog = rootProject.file("CHANGELOG.md").text
+    dependencies {
+        required.project("jade")
+        optional.project("swem")
+        optional.project("doggy-talents-next")
+    }
+}
+
+curseforge {
     project {
-        displayName = "${mod_name} (Forge) - v${mod_version} - ${minecraft_version}" // Optional, name of the file
-        version = "${mod_version}" // Optional, Inferred from project by default
-        changelog = rootProject.file("CHANGELOG.md").text // Optional, in markdown format
-        releaseType = "release" // Optional, use "release", "beta" or "alpha"
-        gameVersions = ["1.20.1", "1.20.2", "1.20.3"]
-        gameLoaders = ["forge"]
+        apiKey = System.getenv("CURSEFORGE_TOKEN")
 
-        mainPublication reobfJar
+        id = "1414723"
+        releaseType = "release"
 
-        relations {
-            depends {
-                curseforge = "jade"
-                modrinth = "jade"
-            }
-            optional {
-                curseforge = "swem"
-                modrinth = "swem"
-            }
-            optional {
-                curseforge = "doggy-talents-next"
-                modrinth = "doggy-talents-next"
-            }
-        }
+        changelog = rootProject.file("CHANGELOG.md").text
+        changelogType = "markdown"
+        gameVersionStrings = ["1.20.1", "1.20.2", "1.20.3", "Forge", "Server", "Client"]
+        mainArtifact(reobfJar) {
+            it.displayName = "${mod_name} (Forge) - v${version} - ${minecraft_version}"
 
-        var cfToken = System.getenv("CURSEFORGE_TOKEN")
-        if (cfToken != null) {
-            curseforge {
-                token = System.getenv("CURSEFORGE_TOKEN")
-                id = "1414723" // Required, must be a string, ID of CurseForge project
-                relations {
-                    optional "swem-addendum"
-                }
-            }
-        }
-
-
-        var mrToken = System.getenv("MODRINTH_TOKEN")
-        if (mrToken != null) {
-            modrinth {
-                token = System.getenv("MODRINTH_TOKEN")
-                id = "GAJkSU0A" // Required, must be a string, ID of Modrinth project
+            relations {
+                it.requiredDependency 'jade'
+                it.optionalDependency 'swem'
+                it.optionalDependency 'doggy-talents-next'
+                it.optionalDependency 'swem-addendum'
             }
         }
     }
