@@ -63,8 +63,9 @@ dependencies {
     // Mod compats
 
     // SWEM
-    compileOnly "curse.maven:swem-582697:7582800"
-    compileOnly "maven.modrinth:geckolib:4.8.3-neoforge,1.21.1"
+    compileOnly "curse.maven:swem-582697:10451054"
+    compileOnly "curse.maven:star-worm-core-1878823:10451012"
+    compileOnly "maven.modrinth:geckolib:nxAPSFAR" // 4.9.4
     // implementation "maven.modrinth:playeranimator:2.0.4+1.21.1-forge"
 
     // SWEM Addendum
