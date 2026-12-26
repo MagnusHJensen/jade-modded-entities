@@ -96,7 +96,15 @@ public enum SWEMComponentProvider implements IEntityComponentProvider, JadeRegis
     }
 
     public void addSWEMGender(ITooltip tooltip, AbstractSwemHorse swemHorse, IPluginConfig config) {
+        var height = config.get(SWEM_HEIGHT)
+            ? AnimalGenetics.height(swemHorse).stream().mapToObj(inches ->
+                (Component) Component.translatable("jme.swem.height", HeightRange.hands(inches))).findFirst().orElse(null)
+            : null;
+
         if (!config.get(SWEM_GENDER)) {
+            if (height != null) {
+                tooltip.add(height);
+            }
             return;
         }
         var element = new HealthElement(1, 0);
@@ -112,11 +120,14 @@ public enum SWEMComponentProvider implements IEntityComponentProvider, JadeRegis
             tooltip.append(element.translate(new Vec2(4, 0)));
         }
 
+        // Pixel offset to clear the heart (or the gender text when there is no heart)
+        var offset = new Vec2(isFertile ? 9 : 4, 0);
+        if (height != null) {
+            tooltip.append(new TextElement(height).translate(offset));
+            offset = new Vec2(4, 0);
+        }
+
         if (AnimalState.isPregnant(swemHorse)) {
-            var offset = new Vec2(9, 0);
-            if (!isFertile) {
-                offset = new Vec2(4, 0);
-            }
             tooltip.append(new TextElement(Component.literal("Pregnancy: " + AnimalState.pregnancyPercent(swemHorse) + "%"))
                 .translate(offset));
         }
@@ -215,22 +226,8 @@ public enum SWEMComponentProvider implements IEntityComponentProvider, JadeRegis
     }
 
     public void addSWEMCoat(ITooltip tooltip, AbstractSwemHorse swemHorse, IPluginConfig config) {
-        var showCoat = config.get(SWEM_COAT);
-        if (showCoat) {
+        if (config.get(SWEM_COAT)) {
             tooltip.add(coatName(swemHorse), SWEM_COAT);
-        }
-
-        if (config.get(SWEM_HEIGHT)) {
-            // Shares the (short) coat line to keep the tooltip compact
-            AnimalGenetics.height(swemHorse).ifPresent(inches -> {
-                var height = Component.translatable("jme.swem.height", HeightRange.hands(inches));
-                if (showCoat) {
-                    tooltip.append(Component.literal(" \u2022 "));
-                    tooltip.append(height);
-                } else {
-                    tooltip.add(height);
-                }
-            });
         }
     }
 
