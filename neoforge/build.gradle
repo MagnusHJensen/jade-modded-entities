@@ -63,8 +63,8 @@ dependencies {
     // Mod compats
 
     // SWEM
-    compileOnly "curse.maven:swem-582697:10451054"
-    compileOnly "curse.maven:star-worm-core-1878823:10451012"
+    compileOnly "curse.maven:swem-582697:10451054" // 7.0.1
+    compileOnly "curse.maven:star-worm-core-1878823:10451012" // 7.0.1
     compileOnly "maven.modrinth:geckolib:nxAPSFAR" // 4.9.4
     // implementation "maven.modrinth:playeranimator:2.0.4+1.21.1-forge"
 
@@ -79,7 +79,7 @@ dependencies {
     compileOnly "maven.modrinth:cobblemon:xsVHrAsY" // 1.8.4 NeoForge, 1.21.1
     runtimeOnly "maven.modrinth:kotlin-for-forge:9ZlVvei8" // 5.13.0, required by Cobblemon at runtime
 
-    implementation "maven.modrinth:guard-villagers:zRqiO7Nj" // 2.4.13, 1.21.1
+    compileOnly "maven.modrinth:guard-villagers:zRqiO7Nj" // 2.4.13, 1.21.1
 }
 
 modrinth {
